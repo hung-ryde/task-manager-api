@@ -1,0 +1,14 @@
+.bundle
+.env
+.env.*
+!.env.example
+.git
+.github
+.gitignore
+.rubocop.yml
+coverage
+Dockerfile*
+log/*
+tmp/*
+spec
+README.md
