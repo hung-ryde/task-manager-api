@@ -35,6 +35,34 @@ bundle exec brakeman
 RSpec generates a SimpleCov report in `coverage/index.html` and fails when line
 or branch coverage is not above 80%.
 
+## Docker
+
+Build the production image:
+
+```bash
+docker build -t task-manager-api .
+```
+
+Prepare the production database:
+
+```bash
+docker run --rm \
+  -e DATABASE_URL=postgresql://postgres:postgres@host.docker.internal/task_manager_api_production \
+  -e SECRET_KEY_BASE="$(openssl rand -hex 64)" \
+  task-manager-api ./bin/rails db:prepare
+```
+
+Then start the API:
+
+```bash
+docker run --rm -p 3000:3000 \
+  -e DATABASE_URL=postgresql://postgres:postgres@host.docker.internal/task_manager_api_production \
+  -e SECRET_KEY_BASE="$(openssl rand -hex 64)" \
+  task-manager-api
+```
+
+Configure the deployment platform or container orchestrator to check `GET /up`.
+
 ## Architecture
 
 - `TaskManager::BaseAPI` owns authentication, shared helpers, serialization,
