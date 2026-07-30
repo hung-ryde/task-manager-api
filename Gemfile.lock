@@ -93,7 +93,7 @@ GEM
       thor (~> 1.0)
     case_transform (0.2)
       activesupport
-    concurrent-ruby (1.3.6)
+    concurrent-ruby (1.3.8)
     connection_pool (3.0.2)
     crass (1.0.6)
     date (3.5.1)
@@ -131,14 +131,14 @@ GEM
       i18n (>= 1.8.11, < 2)
     globalid (1.3.0)
       activesupport (>= 6.1)
-    grape (3.2.1)
+    grape (3.3.5)
       activesupport (>= 7.2)
-      dry-configurable
+      dry-configurable (>= 1.0)
       dry-types (>= 1.1)
-      mustermann-grape (~> 1.1.0)
-      rack (>= 2)
-      zeitwerk
-    i18n (1.14.8)
+      mustermann (>= 4.0)
+      rack (>= 2.2.4)
+      zeitwerk (>= 2.6)
+    i18n (1.15.2)
       concurrent-ruby (~> 1.0)
     io-console (0.8.2)
     irb (1.18.0)
@@ -146,7 +146,7 @@ GEM
       prism (>= 1.3.0)
       rdoc (>= 4.0.0)
       reline (>= 0.4.2)
-    json (2.19.8)
+    json (2.21.1)
     jsonapi-renderer (0.2.2)
     language_server-protocol (3.17.0.5)
     lint_roller (1.1.0)
@@ -167,8 +167,6 @@ GEM
       prism (~> 1.5)
     msgpack (1.8.3)
     mustermann (4.0.0)
-    mustermann-grape (1.1.0)
-      mustermann (>= 1.0.0)
     net-imap (0.6.4.1)
       date
       net-protocol
@@ -350,7 +348,7 @@ DEPENDENCIES
   bundler-audit
   factory_bot_rails (~> 6.5)
   faker (~> 3.5)
-  grape (~> 3.2)
+  grape (~> 3.3)
   pg (~> 1.5)
   puma (>= 5.0)
   pundit (~> 2.5)
